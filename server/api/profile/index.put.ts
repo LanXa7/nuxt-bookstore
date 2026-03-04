@@ -12,12 +12,12 @@ export default defineEventHandler(async (event) => {
   if (username !== undefined) update.username = username;
   if (avatar !== undefined) update.avatar = avatar;
 
-  const user = await db
-    .update(users)
-    .set(update)
-    .where(eq(users.id, event.context.user.userId))
-    .returning()
-    .get();
+  const user = db
+      .update(users)
+      .set(update)
+      .where(eq(users.id, event.context.user.userId))
+      .returning()
+      .get();
 
   return { id: user.id, username: user.username, email: user.email, avatar: user.avatar };
 });

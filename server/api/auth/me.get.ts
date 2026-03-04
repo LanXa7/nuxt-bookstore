@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: "未登录" });
   }
 
-  const dbUser = await db.select().from(users).where(eq(users.id, user.userId)).get();
+  const dbUser = db.select().from(users).where(eq(users.id, user.userId)).get();
   if (!dbUser) {
     throw createError({ statusCode: 404, message: "用户不存在" });
   }

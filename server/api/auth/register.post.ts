@@ -17,11 +17,11 @@ export default defineEventHandler(async (event) => {
   }
 
   const now = new Date().toISOString();
-  const user = await db
-    .insert(users)
-    .values({ username, email, password: hashPassword(password), createdAt: now, updatedAt: now })
-    .returning()
-    .get();
+  const user = db
+      .insert(users)
+      .values({username, email, password: hashPassword(password), createdAt: now, updatedAt: now})
+      .returning()
+      .get();
 
   const token = await signToken({ userId: user.id, email: user.email });
   setCookie(event, "auth_token", token, {

@@ -4,8 +4,13 @@ import { hashPassword } from "../utils/password";
 import { count } from "drizzle-orm";
 
 export async function seed() {
-  const [{ total }] = await db.select({ total: count() }).from(users);
-  if (total > 0) return;
+  const result = await db.select({total: count()}).from(users);
+  if (result.length > 0) {
+    const total = result[0]?.total;
+    if (total && total > 0) return;
+  } else {
+    throw new Error("No results found");
+  }
 
   const now = new Date().toISOString();
   const pwd = hashPassword("123456");

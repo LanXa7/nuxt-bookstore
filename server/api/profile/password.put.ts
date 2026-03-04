@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: "旧密码和新密码不能为空" });
   }
 
-  const user = await db.select().from(users).where(eq(users.id, event.context.user.userId)).get();
+  const user = db.select().from(users).where(eq(users.id, event.context.user.userId)).get();
   if (!user || !verifyPassword(oldPassword, user.password)) {
     throw createError({ statusCode: 400, message: "旧密码错误" });
   }

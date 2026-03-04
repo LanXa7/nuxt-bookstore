@@ -1,5 +1,5 @@
-import { db } from "../../db";
-import { books } from "../../db/schema";
+import {db} from "../../db";
+import {books} from "../../db/schema";
 
 export default defineEventHandler(async (event) => {
   if (!event.context.user) {
@@ -12,11 +12,9 @@ export default defineEventHandler(async (event) => {
   }
 
   const now = new Date().toISOString();
-  const book = await db
-    .insert(books)
-    .values({ ...body, createdAt: now, updatedAt: now })
-    .returning()
-    .get();
-
-  return book;
+  return db
+      .insert(books)
+      .values({...body, createdAt: now, updatedAt: now})
+      .returning()
+      .get();
 });

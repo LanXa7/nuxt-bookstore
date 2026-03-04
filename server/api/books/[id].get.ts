@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const id = Number(getRouterParam(event, "id"));
-  const book = await db.select().from(books).where(eq(books.id, id)).get();
+  const book = db.select().from(books).where(eq(books.id, id)).get();
   if (!book) {
     throw createError({ statusCode: 404, message: "图书不存在" });
   }
